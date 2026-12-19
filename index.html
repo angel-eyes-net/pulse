@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulse">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>Pulse</title>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="dateLabel"></div>
+      <h1 id="greeting">Hello</h1>
+    </div>
+    <div class="top-right">
+      <div class="streak" id="streakChip" title="Day streak">🔥 <span id="streakNum">0</span></div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙︎</button>
+    </div>
+  </header>
+
+  <div class="day-switch">
+    <button class="pill-btn" id="prevDay" aria-label="Previous day">‹</button>
+    <button class="pill-btn wide" id="todayBtn">Today</button>
+    <button class="pill-btn" id="nextDay" aria-label="Next day">›</button>
+  </div>
+
+  <main id="view"></main>
+
+  <button class="fab" id="fab" aria-label="Add">＋</button>
+
+  <nav class="tabs">
+    <button data-tab="today" class="active"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span><span>Today</span></button>
+    <button data-tab="timeline"><span class="ti"><svg viewBox="0 0 24 24"><path d="M7 5h13M7 12h13M7 19h13"/><circle cx="3.5" cy="5" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="19" r="1"/></svg></span><span>Timeline</span></button>
+    <button data-tab="food"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10z"/><path d="M12 21v-7"/></svg></span><span>Fuel</span></button>
+    <button data-tab="tasks"><span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12.5l3 3 5-6"/></svg></span><span>Tasks</span></button>
+  </nav>
+</div>
+
+<div class="sheet-backdrop" id="backdrop"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true"></section>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+
+<script src="foods.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

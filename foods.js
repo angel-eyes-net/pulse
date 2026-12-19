@@ -1,0 +1,67 @@
+// Approximate nutrition per serving, based on typical USDA FoodData Central values.
+// Columns: name, serving, kcal, protein g, carbs g, fat g, fiber g, sugar g,
+//          sodium mg, potassium mg, calcium mg, iron mg, vitamin C mg, vitamin D mcg, magnesium mg
+window.FOOD_DB = [
+  ["Egg (large)", "1 egg · 50g", 72, 6.3, 0.4, 4.8, 0, 0.2, 71, 69, 28, 0.9, 0, 1.1, 6],
+  ["Oats (dry)", "40g", 152, 5.3, 27, 2.6, 4, 0.4, 2, 147, 21, 1.7, 0, 0, 55],
+  ["Granola", "50g", 225, 5, 32, 9, 3, 10, 20, 180, 30, 1.5, 0, 0, 50],
+  ["Greek yogurt (0%)", "170g", 100, 17, 6, 0.7, 0, 6, 61, 240, 187, 0.1, 0, 0, 19],
+  ["Cottage cheese (2%)", "113g", 92, 12, 5, 2.5, 0, 4, 348, 141, 125, 0.2, 0, 0, 10],
+  ["Milk (whole)", "250ml", 149, 7.7, 11.7, 7.9, 0, 12, 105, 322, 276, 0.1, 0, 3.2, 24],
+  ["Whole wheat bread", "1 slice · 32g", 81, 4, 13.8, 1.1, 1.9, 1.4, 146, 81, 52, 0.8, 0, 0, 24],
+  ["Gouda cheese", "1 slice · 20g", 71, 5, 0.4, 5.5, 0, 0.4, 164, 24, 140, 0, 0, 0.1, 6],
+  ["Hagelslag (chocolate)", "15g", 70, 0.8, 10, 2.8, 0.8, 9.5, 2, 60, 5, 0.6, 0, 0, 15],
+  ["Peanut butter", "2 tbsp · 32g", 190, 7, 7, 16, 2, 3, 140, 200, 15, 0.6, 0, 0, 50],
+  ["Banana", "1 medium · 118g", 105, 1.3, 27, 0.4, 3.1, 14, 1, 422, 6, 0.3, 10.3, 0, 32],
+  ["Apple", "1 medium · 182g", 95, 0.5, 25, 0.3, 4.4, 19, 2, 195, 11, 0.2, 8.4, 0, 9],
+  ["Orange", "1 medium · 131g", 62, 1.2, 15.4, 0.2, 3.1, 12, 0, 237, 52, 0.1, 70, 0, 13],
+  ["Blueberries", "100g", 57, 0.7, 14.5, 0.3, 2.4, 10, 1, 77, 6, 0.3, 9.7, 0, 6],
+  ["Strawberries", "150g", 48, 1, 11.5, 0.5, 3, 7.3, 1, 230, 24, 0.6, 88, 0, 20],
+  ["Avocado", "½ fruit · 100g", 160, 2, 8.5, 14.7, 6.7, 0.7, 7, 485, 12, 0.6, 10, 0, 29],
+  ["Almonds", "28g", 164, 6, 6.1, 14.2, 3.5, 1.2, 0, 208, 76, 1, 0, 0, 76],
+  ["Dark chocolate (70%+)", "28g", 170, 2.2, 13, 12, 3.1, 6.8, 6, 203, 20, 3.4, 0, 0, 65],
+  ["Chicken breast (cooked)", "150g", 248, 46.5, 0, 5.4, 0, 0, 111, 384, 23, 1.5, 0, 0.2, 44],
+  ["Salmon (cooked)", "150g", 309, 33, 0, 18, 0, 0, 92, 576, 23, 0.5, 0, 16, 45],
+  ["Tuna (canned, water)", "1 can · 100g", 116, 25.5, 0, 0.8, 0, 0, 338, 237, 11, 1.5, 0, 1.7, 27],
+  ["Ground beef 90% (cooked)", "120g", 260, 31, 0, 14, 0, 0, 91, 428, 14, 3.2, 0, 0.1, 26],
+  ["Tofu (firm)", "150g", 216, 25.5, 4.2, 13, 3.5, 0.9, 21, 356, 1020, 4, 0, 0, 87],
+  ["Lentils (cooked)", "150g", 174, 13.5, 30, 0.6, 11.9, 2.7, 3, 554, 29, 5, 2.3, 0, 54],
+  ["Black beans (cooked)", "150g", 198, 13.4, 35.6, 0.8, 13, 0.5, 2, 533, 41, 3.2, 0, 0, 105],
+  ["Hummus", "2 tbsp · 30g", 50, 2.4, 4.3, 2.9, 1.8, 0.1, 115, 69, 11, 0.7, 0, 0, 22],
+  ["Whey protein", "1 scoop · 30g", 120, 24, 3, 1.5, 0, 2, 50, 150, 120, 0.3, 0, 0, 20],
+  ["White rice (cooked)", "180g", 234, 4.9, 50.4, 0.5, 0.7, 0.1, 2, 63, 18, 0.4, 0, 0, 22],
+  ["Pasta (cooked)", "140g", 220, 8, 43, 1.3, 2.5, 0.8, 1, 63, 10, 1.8, 0, 0, 25],
+  ["Quinoa (cooked)", "185g", 222, 8.1, 39.4, 3.6, 5.2, 1.6, 13, 318, 31, 2.8, 0, 0, 118],
+  ["Potato (baked)", "1 medium · 173g", 161, 4.3, 37, 0.2, 3.8, 2, 17, 926, 26, 1.9, 16.6, 0, 48],
+  ["Sweet potato (baked)", "130g", 117, 2.6, 27, 0.2, 4.3, 8.4, 47, 619, 49, 0.9, 25, 0, 35],
+  ["Broccoli (cooked)", "150g", 53, 3.6, 10.8, 0.6, 5, 2.1, 62, 440, 60, 1, 97, 0, 32],
+  ["Spinach (raw)", "60g", 14, 1.7, 2.2, 0.2, 1.3, 0.3, 47, 335, 59, 1.6, 17, 0, 47],
+  ["Carrot", "1 medium · 61g", 25, 0.6, 6, 0.1, 1.7, 2.9, 42, 195, 20, 0.2, 3.6, 0, 7],
+  ["Tomato", "1 medium · 123g", 22, 1.1, 4.8, 0.2, 1.5, 3.2, 6, 292, 12, 0.3, 17, 0, 14],
+  ["Cucumber", "100g", 15, 0.7, 3.6, 0.1, 0.5, 1.7, 2, 147, 16, 0.3, 2.8, 0, 13],
+  ["Olive oil", "1 tbsp", 119, 0, 0, 13.5, 0, 0, 0, 0, 0, 0.1, 0, 0, 0],
+  ["Butter", "1 tbsp · 14g", 102, 0.1, 0, 11.5, 0, 0, 91, 3, 3, 0, 0, 0, 0],
+  ["Pizza (cheese)", "1 slice · 107g", 285, 12, 36, 10, 2.5, 3.8, 640, 184, 200, 2.6, 1.4, 0, 25],
+  ["Stroopwafel", "1 · 30g", 135, 1, 19, 6, 0.4, 11, 60, 40, 10, 0.4, 0, 0, 5],
+  ["Coffee (black)", "240ml", 2, 0.3, 0, 0, 0, 0, 5, 116, 5, 0, 0, 0, 7],
+  ["Beer", "330ml", 145, 1.6, 12, 0, 0, 0, 13, 89, 13, 0.1, 0, 0, 20],
+  ["Wine", "150ml", 125, 0.1, 3.8, 0, 0, 0.9, 6, 190, 12, 0.7, 0, 0, 18],
+  ["Cola", "330ml", 139, 0, 35, 0, 0, 35, 15, 7, 7, 0.1, 0, 0, 0]
+].map(r => ({
+  name: r[0], serving: r[1], kcal: r[2], protein: r[3], carbs: r[4], fat: r[5],
+  fiber: r[6], sugar: r[7], sodium: r[8], potassium: r[9], calcium: r[10],
+  iron: r[11], vitC: r[12], vitD: r[13], magnesium: r[14]
+}));
+
+// FDA Daily Values (adults) used as default micronutrient targets.
+window.MICROS = [
+  { key: "fiber", label: "Fiber", unit: "g", dv: 28 },
+  { key: "sugar", label: "Sugar", unit: "g", dv: 50, limit: true },
+  { key: "sodium", label: "Sodium", unit: "mg", dv: 2300, limit: true },
+  { key: "potassium", label: "Potassium", unit: "mg", dv: 4700 },
+  { key: "calcium", label: "Calcium", unit: "mg", dv: 1300 },
+  { key: "iron", label: "Iron", unit: "mg", dv: 18 },
+  { key: "vitC", label: "Vitamin C", unit: "mg", dv: 90 },
+  { key: "vitD", label: "Vitamin D", unit: "mcg", dv: 20 },
+  { key: "magnesium", label: "Magnesium", unit: "mg", dv: 420 }
+];
